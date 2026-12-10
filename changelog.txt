@@ -1,3 +1,6 @@
+26.3-5.0.3-fabric:
+- Added Constructor and Purifier recipes to Reliable Recipe Viewer
+
 26.3-5.0.2-fabric:
 - Add a rare Constructor blueprint recipe for Warpers.
 - Fix Door Marker pattern previews and selection highlights.

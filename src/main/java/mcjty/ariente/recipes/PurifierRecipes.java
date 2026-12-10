@@ -59,6 +59,10 @@ public class PurifierRecipes {
         List<PurifyingRecipe> explicit = level instanceof ServerLevel server
                 ? server.recipeAccess().getRecipes().stream().map(RecipeHolder::value).filter(recipe -> recipe instanceof PurifyingRecipe).map(recipe -> (PurifyingRecipe) recipe).toList()
                 : clientRecipes;
+        return withAutomaticRecipes(explicit);
+    }
+
+    public static List<PurifyingRecipe> withAutomaticRecipes(List<PurifyingRecipe> explicit) {
         List<PurifyingRecipe> recipes = new ArrayList<>(explicit);
         for (PurifyingRecipe automatic : getSnapshot().recipes()) {
             List<ItemStack> inputs = automatic.ingredient().items().map(holder -> new ItemStack(holder.value()))
