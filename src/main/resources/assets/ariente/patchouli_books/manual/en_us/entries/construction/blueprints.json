@@ -20,8 +20,8 @@
       "text": "Open Blueprint Storage and double-click its displayed slots to transfer blueprints between it and your inventory.$(br2)Blueprints stay in the library after crafting. Add more adjacent storage blocks for more patterns.$(br2)If you use JEI, look up a Constructor recipe to see its blueprint, ingredients and full output."
     },
     {
-      "type": "patchouli:crafting",
-      "recipe": "ariente:blueprint_exchange",
+      "type": "patchouli:text",
+      "title": "Exchange blueprints",
       "text": "Place any three valid blueprints in a crafting grid, in any arrangement. They are consumed to give one different pattern. The result is revealed when you craft it, including with shift-click. Blank blueprints cannot be exchanged."
     },
     {

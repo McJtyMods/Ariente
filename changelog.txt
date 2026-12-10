@@ -1,3 +1,6 @@
+26.1.2-3.0.3-fabric:
+- The Ariente Tablet and HoloGui help now open the manual with Patchouli and McJtyLib 10.0.6 or newer.
+
 26.1.2-3.0.2-fabric:
 - Add a rare Constructor blueprint recipe for Warpers.
 - Fix Door Marker pattern previews and selection highlights.

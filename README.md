@@ -35,8 +35,8 @@ From `ArienteWorld_fabric`, `python3 tools/create_tutorial.py` builds and checks
 the playable tutorial. `--verify` restarts its saved world; `--saves` installs a
 copy for the Fabric workspace client. Datagen uses `:Ariente:runDatagen`.
 
-Optional Patchouli manuals use McJtyLib's existing Fabric integration, which
-currently reports that manuals are unavailable. The Tutorial save includes a
+Install Patchouli 26.1-94 and McJtyLib 26.1.2-10.0.6-fabric or newer to open
+the Ariente Tablet and HoloGui help pages. The Tutorial save also includes a
 written guide.
 
 It checks all physical blocks, the decorative variants against cobblestone,

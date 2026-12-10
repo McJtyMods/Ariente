@@ -42,7 +42,8 @@
   },
   "suggests": {
     "theoneprobe": "*",
-    "jei": "*"
+    "jei": "*",
+    "patchouli": "*"
   },
   "mixins": [
     "ariente.mixins.json"
