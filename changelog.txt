@@ -1,4 +1,5 @@
 26.1.2-3.0.3-fabric:
+- Added Constructor and Purifier recipes to Reliable Recipe Viewer
 - The Ariente Tablet and HoloGui help now open the manual with Patchouli and McJtyLib 10.0.6 or newer.
 
 26.1.2-3.0.2-fabric:
