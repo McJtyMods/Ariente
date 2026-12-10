@@ -14,6 +14,7 @@
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
+    "rrv_client": ["mcjty.ariente.compat.rrv.ArienteRrvPlugin"],
     "main": [
       "mcjty.ariente.Ariente"
     ],
@@ -37,12 +38,13 @@
     "fabric-api": ">=0.155.2+26.2",
     "forgeconfigapiport": ">=26.2.1",
     "team_reborn_energy": ">=5.0.0",
-    "mcjtylib": ">=26.2-10.0.3-fabric",
+    "mcjtylib": ">=26.2-10.0.6-fabric",
     "hologui": ">=26.2-4.0.1-fabric"
   },
   "suggests": {
     "theoneprobe": "*",
-    "jei": "*"
+    "jei": "*",
+    "rrv": ">=9.0.3 <10.0.0"
   },
   "mixins": [
     "ariente.mixins.json"
