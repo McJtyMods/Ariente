@@ -56,7 +56,7 @@ dependencies {
     hologui()
 }
 
-modpublisher(['the-one-probe', 'ariente-world', 'patchouli'], ['fabric-api', 'forge-config-api-port', 'mcjtylib', 'hologui'], ['the-one-probe', 'ariente-world', 'patchouli'], ['fabric-api', 'forge-config-api-port', 'mcjtylib', 'hologui'], [])
+modpublisher(['the-one-probe', 'ariente-world', 'patchouli-fabric'], ['fabric-api', 'forge-config-api-port', 'mcjtylib', 'hologui'], ['the-one-probe', 'ariente-world', 'patchouli'], ['fabric-api', 'forge-config-api-port', 'mcjtylib', 'hologui'], [])
 
 tasks.register('apiJar', Jar) {
     archiveClassifier = 'api'
