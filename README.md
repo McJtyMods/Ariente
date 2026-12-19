@@ -23,10 +23,10 @@ From the sibling ArienteWorld checkout, use Java 25 and run:
 
 ```sh
 python3 tools/create_tutorial.py
-python3 tools/create_tutorial.py --verify --saves ../Multi_neo/workspace/run/saves
+python3 tools/create_tutorial.py --verify --saves ../workspace/run/saves
 ```
 
-Storage and world integration GameTests run from `Multi_neo` with
+Storage and world integration GameTests run from the workspace root with
 `./gradlew :ArienteWorld:runGameTestServer`. The older `tools/mining_tests.gradle`
 fixture belongs to the 1.21.1 baseline; use the tutorial checks on this branch.
 
@@ -34,13 +34,13 @@ The equipment regression runs `/ariente equip`, checks the installed modules and
 power budgets, then uses all four armor panels to remove, reinstall, activate
 and hotkey-toggle the modules. It includes the installed but disabled forcefield,
 weapon module installation and rejection of armor in the wrong slot. Run from
-`Multi_neo` with Java 25:
+the workspace root with Java 25:
 
 ```sh
-TMPDIR=/var/tmp ./gradlew -I ../Ariente_neo/tools/equipment_tests.gradle :Ariente:runGameTestServer
+./gradlew -I Ariente/tools/equipment_tests.gradle :Ariente:runGameTestServer
 ```
 
-Outputs use `Ariente_neo/build/verification/equipment-tests/`. The 26.2 GUI
+Outputs use `Ariente/build/verification/equipment-tests/`. The 26.2 GUI
 resolves armor slots through the player's equipment rules; NeoForge's optional
 item slot override alone does not identify ordinary equippable armor. Existing
 module data, activation states and hotkeys are preserved.
@@ -50,7 +50,7 @@ Build with `./gradlew build` standalone, or `./gradlew :Ariente:build` from Mult
 The workspace uses the included McJtyLib and The One Probe sources. These ports require McJtyLib **26.2-10.0.3** or newer. Ariente and ArienteWorld also use included HoloGui/Ariente sources. Published Maven artifacts are standalone fallbacks.
 Unpublished port dependencies can be provided with `-Pariente_dependency_repository=<repository URL>`; `-Pgradletools_path=<file>` selects an explicit shared Gradle script.
 
-The [earlier 26.1.2 port report](../ArienteWorld_neo/PORT_26_1_2.md) records the previous port’s migration and validation history. Earlier Forge fixture commands in this file are historical.
+The [earlier 26.1.2 port report](../ArienteWorld/PORT_26_1_2.md) records the previous port’s migration and validation history. Earlier Forge fixture commands in this file are historical.
 
 ### Minecraft 26.2 port
 
@@ -71,7 +71,7 @@ McJtyLib 26.2-10.0.3 supplies the model helpers required by these ports. Publish
 McJtyLib, HoloGui and Ariente in that order before distributing the standalone
 companion. Maven fallbacks use the matching 26.2 versions.
 
-From `../Multi_neo`, with Java 25 selected:
+From the workspace root, with Java 25 selected:
 
 ```sh
 ./gradlew :McJtyLib:build :ModHoloGui:build :Ariente:build :ArienteWorld:build :workspace:build
@@ -84,7 +84,7 @@ Minecraft branch. Minecraft 26.2 validation is recorded below.
 
 Workspace and standalone builds, both data generators, ten native GameTests,
 McJtyLib's 11 JUnit tests, the integrated client smoke and the tutorial's camera
-checks pass on 26.2. See the [ArienteWorld validation notes](../ArienteWorld_neo/README.md#minecraft-262-port)
+checks pass on 26.2. See the [ArienteWorld validation notes](../ArienteWorld/README.md#minecraft-262-port)
 for the test scope and playable Tutorial save.
 
 It checks all physical blocks, the decorative variants against cobblestone,
@@ -127,7 +127,7 @@ snapshot is cached per player. Applying a card reuses that snapshot when availab
 Warpers persist their snapshot and settings. No remote chunks stay force-loaded.
 
 Run the recent port regressions from the workspace with
-`./gradlew :ArienteWorld:runGameTestServer -I ../Ariente_neo/tools/recent_port_tests.gradle`.
+`./gradlew :ArienteWorld:runGameTestServer -I Ariente/tools/recent_port_tests.gradle`.
 The disposable test worlds and reports live under `build/verification/`. The checks cover
 legacy saves and dimension travel, named card destinations, expiry/pinning, all 31
 reset recipes in inventory/table slots, Door Marker previews, and cube landing geometry.
