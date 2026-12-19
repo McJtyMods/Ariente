@@ -22,7 +22,7 @@ retaining blast resistance 800. Vanilla mining modifiers still apply.
 
 Targets Minecraft 26.1.2 with Java 25, on local branch `26.1.2_fabric`.
 Build with `./gradlew build` in this checkout, or `./gradlew :Ariente:build`
-from the sibling `Multi_fabric` workspace. Included McJtyLib, TOP, HoloGui and
+from the parent workspace. Included McJtyLib, TOP, HoloGui and
 Ariente checkouts are used in compilation and development runs. Isolated builds
 need matching Fabric Maven artifacts; `-Pgradletools_path=<file>` selects an
 explicit shared build script.
@@ -31,7 +31,7 @@ Requires McJtyLib **26.1.2-10.0.3-fabric** or newer. HoloGui, Ariente and
 ArienteWorld have separate common/client Fabric entrypoints and use native
 Fabric networking, events, registry access and transactional storage.
 
-From `ArienteWorld_fabric`, `python3 tools/create_tutorial.py` builds and checks
+From `ArienteWorld`, `python3 tools/create_tutorial.py` builds and checks
 the playable tutorial. `--verify` restarts its saved world; `--saves` installs a
 copy for the Fabric workspace client. Datagen uses `:Ariente:runDatagen`.
 
@@ -79,7 +79,7 @@ snapshot is cached per player. Applying a card reuses that snapshot when availab
 Warpers persist their snapshot and settings. No remote chunks stay force-loaded.
 
 Run the recent port regressions from the workspace with
-`./gradlew :ArienteWorld:runRecentTests -I ../ArienteWorld_fabric/tools/recent_port_tests.gradle`.
+`./gradlew :ArienteWorld:runRecentTests -I ArienteWorld/tools/recent_port_tests.gradle`.
 The disposable test worlds and reports live under `build/verification/`. The checks cover
 legacy saves and dimension travel, named card destinations, expiry/pinning, all 31
 reset recipes in inventory/table slots, Door Marker previews, and cube landing geometry.

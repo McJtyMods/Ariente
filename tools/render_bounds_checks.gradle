@@ -1,4 +1,4 @@
-// From the workspace, use :ArienteWorld:runClient -I ../Ariente_neo/tools/render_bounds_checks.gradle.
+// From the workspace, use :ArienteWorld:runClient -I Ariente/tools/render_bounds_checks.gradle.
 // Supply -Prender_bounds_directory=<disposable client directory> containing saves/RenderBounds.
 gradle.afterProject { p ->
     if (p.name == 'Ariente') {
