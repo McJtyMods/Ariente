@@ -1,4 +1,4 @@
-// From McTech20: ./gradlew :Ariente:build :Ariente:runGameTestServer -Pariente_runs -I Ariente/tools/warper_tests.gradle
+// From 1.20.1: ./gradlew :Ariente:build :Ariente:runGameTestServer -Pariente_runs -I Ariente/tools/warper_tests.gradle
 // Companion check: add -Pariente_warper_world and use :ArienteWorld:runGameTestServer.
 // Client check: add -Pariente_warper_client and use :Ariente:runClient with a disposable WarperCheck save.
 gradle.afterProject { p ->
