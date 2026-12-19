@@ -1,4 +1,4 @@
-// Run from Multi21_fabric: ./gradlew :workspace:runClient -I Ariente/tools/warper_gui_client_checks.gradle
+// Run from 1.21.1_fabric: ./gradlew :workspace:runClient -I Ariente/tools/warper_gui_client_checks.gradle
 // Set -Pwarper_gui_test_directory=<disposable game directory> (prefer /var/tmp).
 // Supply -Pwarper_gui_test_world=<existing disposable world> the first time to copy its metadata.
 gradle.afterProject { p ->
