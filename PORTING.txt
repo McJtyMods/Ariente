@@ -1,5 +1,5 @@
 HISTORICAL FORGE 1.20 HANDOFF
-For the current 26.1.2 / NeoForge target and actual verification, read ../ArienteWorld_neo/PORT_26_1_2.md.
+For the current 26.1.2 / NeoForge target and actual verification, read ../ArienteWorld/PORT_26_1_2.md.
 The retained notes below describe the prior Forge port.
 
 ARIENTE - FORGE 1.20.1 PORT HANDOFF
@@ -91,10 +91,9 @@ PLAYER INVENTORY LAYOUTS (2026-11-02)
 - Rendering captures for all five panels, front and 35-degree views, are under
   build/verification/inventory-client/. These original populated client fixtures
   checked layout independently of machine synchronization; the follow-up above
-  now verifies real server updates. The temporary
-  preview driver/init script are /tmp/ariente-inventory-client-src and
-  /tmp/ariente-inventory-client.gradle; focused server checks use
-  /tmp/ariente-inventory-tests.gradle. These paths are local verification aids.
+  now verifies real server updates. The preview used the temporary driver
+  ariente-inventory-client-src and init script ariente-inventory-client.gradle.
+  Focused server checks used ariente-inventory-tests.gradle.
 - Kept 1.20-0.0.31-alpha: the Modrinth version API still lists only Forge 1.12.2
   files. CurseForge's indexed project page lists the same 1.12.2 release; direct
   file-list retrieval returned HTTP 403, so full CurseForge verification remains
@@ -202,13 +201,13 @@ STANDALONE PROGRESSION AND REPORTED REGRESSIONS (2026-10-31)
 
 WORKSPACE, HISTORY AND USER REQUIREMENTS
 =======================================
-- Workspace: /data/Projects/McTech20, using MultiWorkspace.
+- Use the Forge 1.20.1 MultiWorkspace root.
   Repositories: Ariente/, ArienteWorld/, ModHoloGui/, McJtyLib/, TheOneProbe/.
   Mods are on local branch 1.20; workspace is on 1.20_tech.
 - Target: Minecraft 1.20.1, Forge 47.1.3, Java 17, Gradle wrapper 7.6.4.
   Check the current gradletools.gradle rather than upgrading dependencies as a
   side effect of finishing the port. Preserve standalone and workspace builds.
-- Read /data/Projects/MinecraftMods/AGENTS.md and any applicable local guidance.
+- Read AGENTS.md in the parent of the workspace and any local guidance.
   Match McJty coding conventions, retain client/server separation and reuse
   McJtyLib and HoloGui. Use included local dependency sources in workspace runs.
 - Ariente branch 1.20 started from origin/1.16:
@@ -221,9 +220,9 @@ WORKSPACE, HISTORY AND USER REQUIREMENTS
   master or edit the 1.16 branch. The original mod itself was unfinished.
 - The user makes NEW WORLDS. Old-chunk migration and compatibility with previous
   development saves are not required. Fix generation and data directly.
-- Reuse the original textures. Visual references live under
-  /data/Projects/MinecraftMods/ariente_screenshots, especially ariente1.png and
-  ariente_world2.jpg. The historical wiki is supplementary, not authoritative:
+- Reuse the original textures. See ariente1.png and ariente_world2.jpg
+  in the archived ariente_screenshots directory. For additional background,
+  see the historical wiki at
     https://mcjty.eu/docs/mods/ariente/
 - Connected textures/glow are implemented natively. Do not add CTM, copy its
   implementation, or port unrelated CTM features. See TEXTURES.md for the small
@@ -455,7 +454,7 @@ Validation and boundaries
   client modes pass.
 - Client screenshots: Ariente/build/verification/constructor-jei-false.png and
   ArienteWorld/build/verification/constructor-jei-true.png (ignored artifacts).
-  Temporary launch scripts are /tmp/ariente-phase2-{client,alone}.gradle; the
+  Temporary launch scripts are ariente-phase2-{client,alone}.gradle; the
   latter uses a minimal temporary MultiWorkspace and an isolated vanilla save,
   not the user's saves. It demonstrates mod-alone gameplay with local sources,
   not successful resolution of historical standalone published dependencies.
@@ -649,7 +648,7 @@ Dedicated client fixture reproduction
 - Evidence is logged as MULTIPLAYER PILOT PASSED, MULTIPLAYER OBSERVER PASSED
   and two FULL MODEL AUDIT PASSED messages. A Gradle success alone is insufficient
   (Forge can exit zero on a mod-loading failure). Inspect logs for actual checks.
-- Local logs from this session are /tmp/ariente-phase4-{final,observer2,pilot2}.log;
+- Local logs from this session are ariente-phase4-{final,observer2,pilot2}.log;
   they are evidence, not durable prerequisites. No user saves were changed.
 
 Release gates still open
@@ -748,7 +747,7 @@ VERIFICATION ALREADY PERFORMED AND ITS LIMITS
   storage-display.png, connector-housing.png, slope-variants.png,
   tank-billboards-{fancy,fabulous}.png, power-suit-front.png,
   hologram-world-{fancy,fabulous}.png and hologram-ariente.*-*.png.
-  Artifacts and /tmp scripts/logs are local evidence, not durable dependencies.
+  Artifacts and temporary scripts and logs are local evidence, not durable dependencies.
 
 COMPANION PHASE-1 FOLLOW-UP (2026-10-31)
 =======================================
@@ -782,17 +781,16 @@ explicit source root is supplied. Resource/build paths are checkout-relative.
   ARIENTE_GUIDE.md is a useful gameplay reference, but some port-status passages
   predate repairs and are not proof of current functionality. Preserve user edits.
 
-Run commands from /data/Projects/McTech20, using Java 17:
+Run these commands from the Forge 1.20.1 workspace root with Java 17.
   ./gradlew :Ariente:build :ArienteWorld:build :ModHoloGui:build
   ./gradlew :ArienteWorld:runGameTestServer -Pariente_runs
   ./gradlew :ArienteWorld:runClient -Pariente_runs
   ./gradlew :workspace:runClient
   ./gradlew :Ariente:tasks --all
 Do not run ../gradlew from the mod directory and assume workspace settings apply;
-cd to the workspace or use --project-dir .. explicitly. One locally used Java is:
-  /home/jorrit/.local/share/atlauncher/runtimes/minecraft/java-runtime-gamma/linux/java-runtime-gamma
-Check it exists and is Java 17; set JAVA_HOME accordingly. Do not hard-code it into
-build configuration. See the companion handoff for fixture/client-test setup.
+cd to the workspace or use --project-dir .. explicitly. Set JAVA_HOME to a
+local JDK 17 installation and verify it with ./gradlew --version.
+See the companion handoff for fixture/client-test setup.
 
 FOUR-PHASE COMPLETION PLAN
 ==========================
