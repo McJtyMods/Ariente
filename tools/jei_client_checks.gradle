@@ -1,4 +1,4 @@
-// Run from Multi_fabric: :workspace:runClient -I ../Ariente_fabric/tools/jei_client_checks.gradle
+// Run from the workspace root: :workspace:runClient -I Ariente/tools/jei_client_checks.gradle
 // Set -Pjei_test_directory=<disposable game directory> (prefer /var/tmp).
 // Supply -Pjei_test_world=<existing disposable world> the first time to copy its metadata.
 gradle.afterProject { p ->
